@@ -18,9 +18,13 @@ export function ProjectCard({
   focus,
   techStack,
   githubUrl,
+  layout = "split",
   previewImage,
   previewLabel,
+  previewNotes,
 }: ProjectCardProps) {
+  const isStacked = layout === "stacked";
+
   return (
     <motion.article
       initial={{ opacity: 0, y: 16 }}
@@ -29,7 +33,11 @@ export function ProjectCard({
       transition={{ duration: 0.55, ease: "easeOut" }}
       className="group overflow-hidden rounded-[28px] border border-white/8 bg-white/[0.03] shadow-[0_24px_90px_rgba(0,0,0,0.25)] transition-colors hover:border-white/15"
     >
-      <div className="grid gap-0 lg:grid-cols-[1.08fr_0.92fr]">
+      <div
+        className={
+          isStacked ? "flex flex-col" : "grid gap-0 lg:grid-cols-[1.08fr_0.92fr] lg:items-stretch"
+        }
+      >
         <div className="p-6 sm:p-8">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -53,7 +61,9 @@ export function ProjectCard({
             <p className="text-xs font-medium uppercase tracking-[0.28em] text-white/45">
               Engineering focus
             </p>
-            <p className="mt-3 text-sm leading-7 text-white/72 sm:text-base">{focus}</p>
+            <p className="mt-3 text-sm leading-7 text-white/72 sm:text-base">
+              {focus}
+            </p>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-2">
@@ -80,20 +90,42 @@ export function ProjectCard({
           </div>
         </div>
 
-        <div className="border-t border-white/8 bg-black/25 p-4 sm:p-6 lg:border-l lg:border-t-0">
-          <div className="overflow-hidden rounded-[22px] border border-white/8 bg-[#111111] shadow-[0_18px_60px_rgba(0,0,0,0.35)]">
-            <div className="relative aspect-[16/10] w-full">
-              <Image
-                src={previewImage}
-                alt={previewLabel}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                priority={index === 1}
-              />
+        {isStacked ? (
+          previewNotes ? (
+            <div className="border-t border-white/8 bg-black/25 p-6 sm:p-8">
+              <div className="rounded-[22px] border border-white/8 bg-[#111111] p-6">
+                <p className="text-sm font-medium uppercase tracking-[0.28em] text-white/45">
+                  Notes
+                </p>
+                <div className="mt-6 grid gap-3 md:grid-cols-3">
+                  {previewNotes.map((note) => (
+                    <div
+                      key={note}
+                      className="rounded-[18px] border border-white/8 bg-white/[0.03] px-4 py-4 text-sm text-white/75"
+                    >
+                      {note}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ) : null
+        ) : previewImage ? (
+          <div className="border-t border-white/8 bg-black/25 p-0 lg:border-l lg:border-t-0 lg:h-full">
+            <div className="h-full overflow-hidden bg-[#0c0c0c] lg:rounded-r-[28px] lg:rounded-l-none">
+              <div className="relative min-h-[520px] w-full lg:h-full">
+                <Image
+                  src={previewImage}
+                  alt={previewLabel ?? title}
+                  fill
+                  className="object-contain transition-transform duration-500 group-hover:scale-[1.01]"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority={index === 1}
+                />
+              </div>
             </div>
           </div>
-        </div>
+        ) : null}
       </div>
     </motion.article>
   );

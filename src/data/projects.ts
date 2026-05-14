@@ -4,8 +4,10 @@ export type FeaturedProject = {
   focus: string;
   techStack: string[];
   githubUrl: string;
-  previewImage: string;
-  previewLabel: string;
+  layout?: "split" | "stacked";
+  previewImage?: string;
+  previewLabel?: string;
+  previewNotes?: string[];
 };
 
 export type ExpertiseItem = {
@@ -35,8 +37,9 @@ export const featuredProjects: FeaturedProject[] = [
     focus: "Feature-first structure, auth flow, pagination, and resilient networking.",
     techStack: ["Flutter", "Riverpod", "Dio", "GoRouter", "Firebase"],
     githubUrl: "https://github.com/nguyensyhuong/flutter-ecommerce-showcase",
-    previewImage: "/project-ecommerce.svg",
-    previewLabel: "Ecommerce app preview",
+    layout: "split",
+    previewImage: "/demo.gif",
+    previewLabel: "Ecommerce app demo",
   },
   {
     title: "Flutter Clean Architecture Starter",
@@ -45,8 +48,9 @@ export const featuredProjects: FeaturedProject[] = [
     focus: "Scalable folder structure, clear layers, and maintainable boundaries.",
     techStack: ["Flutter", "Clean Architecture", "Riverpod", "Feature-first"],
     githubUrl: "https://github.com/nguyensyhuong/flutter-clean-architecture-starter",
-    previewImage: "/project-clean-architecture.svg",
-    previewLabel: "Starter architecture preview",
+    layout: "split",
+    previewImage: "/demo_starter.gif",
+    previewLabel: "Starter architecture demo",
   },
   {
     title: "Mobile Engineering Case Studies",
@@ -55,8 +59,12 @@ export const featuredProjects: FeaturedProject[] = [
     focus: "Architecture choices, delivery tradeoffs, and real-world constraints.",
     techStack: ["Flutter", "React Native", "Shopify", "SaaS"],
     githubUrl: "https://github.com/nguyensyhuong/mobile-engineering-case-studies",
-    previewImage: "/project-case-studies.svg",
-    previewLabel: "Case studies preview",
+    layout: "stacked",
+    previewNotes: [
+      "Architecture decisions",
+      "Delivery tradeoffs",
+      "Ecommerce and SaaS constraints",
+    ],
   },
 ];
 
